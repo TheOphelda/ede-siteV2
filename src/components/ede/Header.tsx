@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown, Twitter, Facebook, Linkedin, Youtube } from "lucide-react";
+import { Menu, X, Twitter, Facebook, Linkedin, Youtube } from "lucide-react";
 
 const navItems: Array<{ label: string; to: "/qui-sommes-nous" | "/decouvrir" | "/projets" | "/actualites" | "/contact" }> = [
   { label: "Qui sommes-nous", to: "/qui-sommes-nous" },
