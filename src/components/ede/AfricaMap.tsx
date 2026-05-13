@@ -1,38 +1,13 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import paths from "@/data/africa-paths.json";
 
-// Simplified African country pins (lat/lng → svg coords approx)
-const countries = [
-  { code: "SN", name: "Sénégal", projects: 84, x: 95, y: 215, hq: true },
-  { code: "ML", name: "Mali", projects: 32, x: 145, y: 230 },
-  { code: "GN", name: "Guinée", projects: 18, x: 115, y: 250 },
-  { code: "CI", name: "Côte d'Ivoire", projects: 24, x: 165, y: 275 },
-  { code: "BF", name: "Burkina Faso", projects: 21, x: 185, y: 240 },
-  { code: "NE", name: "Niger", projects: 14, x: 230, y: 230 },
-  { code: "TD", name: "Tchad", projects: 12, x: 285, y: 245 },
-  { code: "CM", name: "Cameroun", projects: 19, x: 270, y: 290 },
-  { code: "CF", name: "RCA", projects: 7, x: 305, y: 290 },
-  { code: "CG", name: "Congo", projects: 9, x: 295, y: 335 },
-  { code: "CD", name: "RD Congo", projects: 16, x: 330, y: 350 },
-  { code: "GA", name: "Gabon", projects: 8, x: 270, y: 325 },
-  { code: "BJ", name: "Bénin", projects: 11, x: 215, y: 270 },
-  { code: "TG", name: "Togo", projects: 6, x: 200, y: 275 },
-  { code: "GH", name: "Ghana", projects: 13, x: 185, y: 280 },
-  { code: "GW", name: "Guinée-Bissau", projects: 5, x: 90, y: 240 },
-  { code: "GM", name: "Gambie", projects: 4, x: 85, y: 225 },
-  { code: "MR", name: "Mauritanie", projects: 10, x: 105, y: 195 },
-  { code: "MG", name: "Madagascar", projects: 9, x: 425, y: 405 },
-  { code: "DJ", name: "Djibouti", projects: 3, x: 395, y: 245 },
-  { code: "RW", name: "Rwanda", projects: 7, x: 365, y: 350 },
-  { code: "BI", name: "Burundi", projects: 5, x: 365, y: 360 },
-  { code: "KM", name: "Comores", projects: 2, x: 410, y: 385 },
-  { code: "MZ", name: "Mozambique", projects: 6, x: 380, y: 410 },
-  { code: "AO", name: "Angola", projects: 8, x: 305, y: 395 },
-];
+type Country = { id: string; name: string; d: string; ede: number; centroid: [number, number] };
+const countries = paths as Country[];
 
 export function AfricaMap() {
-  const [hover, setHover] = useState<typeof countries[0] | null>(null);
+  const [hover, setHover] = useState<Country | null>(null);
 
   return (
     <section id="projects" className="py-24 md:py-32 bg-white relative overflow-hidden">
@@ -65,51 +40,69 @@ export function AfricaMap() {
               </div>
             </div>
 
-            <a href="#" className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-navy text-white font-semibold hover:bg-navy-light transition">
+            <a href="/projets" className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-navy text-white font-semibold hover:bg-navy-light transition">
               Tous les projets <ArrowRight className="w-4 h-4" />
             </a>
+
+            {hover && (
+              <motion.div
+                initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+                className="mt-6 p-4 rounded-lg border border-border bg-surface"
+              >
+                <div className="text-xs uppercase tracking-wider text-muted-foreground">Pays survolé</div>
+                <div className="text-xl font-bold text-navy">{hover.name}</div>
+                {hover.ede > 0 ? (
+                  <div className="text-sm text-forest mt-1">{hover.ede} projets réalisés</div>
+                ) : (
+                  <div className="text-sm text-muted-foreground mt-1">Hors zone d'intervention</div>
+                )}
+              </motion.div>
+            )}
           </div>
 
           <div className="relative">
-            <svg viewBox="0 0 500 500" className="w-full h-auto">
-              {/* Africa silhouette - simplified path */}
-              <path
-                d="M 175 130 L 230 125 L 280 135 L 330 150 L 360 170 L 380 200 L 400 230 L 410 270 L 405 310 L 395 350 L 380 390 L 360 420 L 335 445 L 310 455 L 285 460 L 260 455 L 235 445 L 210 425 L 190 400 L 175 375 L 165 345 L 155 315 L 150 285 L 145 250 L 135 220 L 120 195 L 105 175 L 95 155 L 95 140 L 110 130 L 135 125 L 160 125 Z"
-                fill="oklch(0.96 0.01 250)"
-                stroke="oklch(0.85 0.02 250)"
-                strokeWidth="1.5"
-              />
-              {/* Madagascar */}
-              <path d="M 420 385 L 435 395 L 440 420 L 430 440 L 420 425 L 415 405 Z" fill="oklch(0.96 0.01 250)" stroke="oklch(0.85 0.02 250)" strokeWidth="1.5" />
-
-              {countries.map((c, i) => (
-                <motion.g
-                  key={c.code}
-                  initial={{ scale: 0, opacity: 0 }}
-                  whileInView={{ scale: 1, opacity: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.025, type: "spring", stiffness: 200 }}
-                  onMouseEnter={() => setHover(c)}
-                  onMouseLeave={() => setHover(null)}
-                  className="cursor-pointer"
-                >
-                  <circle cx={c.x} cy={c.y} r={c.hq ? 9 : 6} fill="var(--navy)" opacity="0.2" className="animate-pulse" />
-                  <circle cx={c.x} cy={c.y} r={c.hq ? 5 : 3.5} fill={c.hq ? "var(--forest)" : "var(--navy)"} stroke="white" strokeWidth="1.5" />
-                </motion.g>
-              ))}
-
-              {hover && (
-                <g>
-                  <rect x={hover.x + 10} y={hover.y - 30} width="110" height="36" rx="4" fill="var(--navy)" />
-                  <text x={hover.x + 18} y={hover.y - 14} fill="white" fontSize="10" fontWeight="700">{hover.name}</text>
-                  <text x={hover.x + 18} y={hover.y - 2} fill="white" fontSize="9" opacity="0.8">{hover.projects} projets</text>
-                </g>
-              )}
+            <svg viewBox="0 0 600 600" className="w-full h-auto">
+              <defs>
+                <filter id="glow"><feGaussianBlur stdDeviation="2" /></filter>
+              </defs>
+              {countries.map((c, i) => {
+                const isEde = c.ede > 0;
+                const isSenegal = c.id === "686";
+                return (
+                  <motion.path
+                    key={c.id}
+                    d={c.d}
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: i * 0.015 }}
+                    fill={isSenegal ? "var(--forest)" : isEde ? "var(--navy)" : "oklch(0.94 0.01 250)"}
+                    stroke="white"
+                    strokeWidth="0.6"
+                    className="cursor-pointer transition-all hover:brightness-110"
+                    style={{ filter: hover?.id === c.id ? "brightness(1.2)" : undefined }}
+                    onMouseEnter={() => setHover(c)}
+                    onMouseLeave={() => setHover(null)}
+                  />
+                );
+              })}
+              {/* HQ marker */}
+              {(() => {
+                const sn = countries.find(c => c.id === "686");
+                if (!sn) return null;
+                const [cx, cy] = sn.centroid;
+                return (
+                  <g>
+                    <circle cx={cx} cy={cy} r="10" fill="var(--forest)" opacity="0.25" className="animate-pulse" />
+                    <circle cx={cx} cy={cy} r="4" fill="white" stroke="var(--forest)" strokeWidth="2" />
+                  </g>
+                );
+              })()}
             </svg>
 
-            <div className="absolute bottom-0 left-0 flex items-center gap-4 text-xs text-muted-foreground bg-white/80 backdrop-blur-sm px-3 py-1.5 rounded">
-              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-forest" /> Siège</span>
-              <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-navy" /> Pays d'intervention</span>
+            <div className="absolute bottom-2 left-2 flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded">
+              <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-forest" /> Siège (Dakar)</span>
+              <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-sm bg-navy" /> Pays d'intervention</span>
             </div>
           </div>
         </div>

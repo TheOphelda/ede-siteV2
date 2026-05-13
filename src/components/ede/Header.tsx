@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown, Twitter, Facebook, Linkedin, Youtube } from "lucide-react";
+import { Menu, X, Twitter, Facebook, Linkedin, Youtube } from "lucide-react";
 
-const navItems = [
-  { label: "Qui sommes-nous", href: "#about" },
-  { label: "Découvrir EDE", href: "#discover", hasDropdown: true },
-  { label: "Nos projets phares", href: "#projects" },
-  { label: "Actualités", href: "#news" },
-  { label: "Contact", href: "#contact", hasDropdown: true },
+const navItems: Array<{ label: string; to: "/qui-sommes-nous" | "/decouvrir" | "/projets" | "/actualites" | "/contact" }> = [
+  { label: "Qui sommes-nous", to: "/qui-sommes-nous" },
+  { label: "Découvrir EDE", to: "/decouvrir" },
+  { label: "Nos projets phares", to: "/projets" },
+  { label: "Actualités", to: "/actualites" },
+  { label: "Contact", to: "/contact" },
 ];
 
 export function Header() {
@@ -63,19 +63,19 @@ export function Header() {
 
         <nav className="hidden lg:flex items-center gap-1">
           {navItems.map((item) => (
-            <a
+            <Link
               key={item.label}
-              href={item.href}
+              to={item.to}
+              activeProps={{ className: "text-navy" }}
               className="px-3 py-2 text-sm font-medium text-foreground/80 hover:text-navy transition flex items-center gap-1 relative group"
             >
               {item.label}
-              {item.hasDropdown && <ChevronDown className="w-3.5 h-3.5" />}
               <span className="absolute bottom-1 left-3 right-3 h-0.5 bg-forest scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-            </a>
+            </Link>
           ))}
-          <a href="#contact" className="ml-3 px-5 py-2.5 rounded-md bg-forest text-white text-sm font-semibold hover:bg-forest-light transition shadow-soft">
+          <Link to="/contact" className="ml-3 px-5 py-2.5 rounded-md bg-forest text-white text-sm font-semibold hover:bg-forest-light transition shadow-soft">
             Devis
-          </a>
+          </Link>
         </nav>
 
         <button onClick={() => setMobileOpen(true)} className="lg:hidden p-2 text-navy">
@@ -103,10 +103,10 @@ export function Header() {
               </div>
               <nav className="flex flex-col gap-1">
                 {navItems.map((item) => (
-                  <a key={item.label} href={item.href} onClick={() => setMobileOpen(false)}
+                  <Link key={item.label} to={item.to} onClick={() => setMobileOpen(false)}
                     className="py-3 px-2 border-b border-border text-sm font-medium hover:text-forest transition">
                     {item.label}
-                  </a>
+                  </Link>
                 ))}
               </nav>
             </motion.div>
