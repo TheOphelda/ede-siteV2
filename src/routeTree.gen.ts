@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as QuiSommesNousRouteImport } from './routes/qui-sommes-nous'
+import { Route as DecouvrirRouteImport } from './routes/decouvrir'
 import { Route as IndexRouteImport } from './routes/index'
 
 const QuiSommesNousRoute = QuiSommesNousRouteImport.update({
   id: '/qui-sommes-nous',
   path: '/qui-sommes-nous',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecouvrirRoute = DecouvrirRouteImport.update({
+  id: '/decouvrir',
+  path: '/decouvrir',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -25,27 +31,31 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/decouvrir': typeof DecouvrirRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/decouvrir': typeof DecouvrirRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/decouvrir': typeof DecouvrirRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/qui-sommes-nous'
+  fullPaths: '/' | '/decouvrir' | '/qui-sommes-nous'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/qui-sommes-nous'
-  id: '__root__' | '/' | '/qui-sommes-nous'
+  to: '/' | '/decouvrir' | '/qui-sommes-nous'
+  id: '__root__' | '/' | '/decouvrir' | '/qui-sommes-nous'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DecouvrirRoute: typeof DecouvrirRoute
   QuiSommesNousRoute: typeof QuiSommesNousRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/qui-sommes-nous'
       fullPath: '/qui-sommes-nous'
       preLoaderRoute: typeof QuiSommesNousRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decouvrir': {
+      id: '/decouvrir'
+      path: '/decouvrir'
+      fullPath: '/decouvrir'
+      preLoaderRoute: typeof DecouvrirRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DecouvrirRoute: DecouvrirRoute,
   QuiSommesNousRoute: QuiSommesNousRoute,
 }
 export const routeTree = rootRouteImport
