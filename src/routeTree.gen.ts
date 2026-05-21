@@ -11,10 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as QuiSommesNousRouteImport } from './routes/qui-sommes-nous'
 import { Route as ProjetsRouteImport } from './routes/projets'
+import { Route as ProgrammesRouteImport } from './routes/programmes'
+import { Route as ExpertisesRouteImport } from './routes/expertises'
 import { Route as DecouvrirRouteImport } from './routes/decouvrir'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as BilanRouteImport } from './routes/bilan'
 import { Route as ActualitesRouteImport } from './routes/actualites'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ActualitesSlugRouteImport } from './routes/actualites.$slug'
 
 const QuiSommesNousRoute = QuiSommesNousRouteImport.update({
   id: '/qui-sommes-nous',
@@ -24,6 +28,16 @@ const QuiSommesNousRoute = QuiSommesNousRouteImport.update({
 const ProjetsRoute = ProjetsRouteImport.update({
   id: '/projets',
   path: '/projets',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProgrammesRoute = ProgrammesRouteImport.update({
+  id: '/programmes',
+  path: '/programmes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExpertisesRoute = ExpertisesRouteImport.update({
+  id: '/expertises',
+  path: '/expertises',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DecouvrirRoute = DecouvrirRouteImport.update({
@@ -36,6 +50,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BilanRoute = BilanRouteImport.update({
+  id: '/bilan',
+  path: '/bilan',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ActualitesRoute = ActualitesRouteImport.update({
   id: '/actualites',
   path: '/actualites',
@@ -46,64 +65,96 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ActualitesSlugRoute = ActualitesSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => ActualitesRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/actualites': typeof ActualitesRoute
+  '/actualites': typeof ActualitesRouteWithChildren
+  '/bilan': typeof BilanRoute
   '/contact': typeof ContactRoute
   '/decouvrir': typeof DecouvrirRoute
+  '/expertises': typeof ExpertisesRoute
+  '/programmes': typeof ProgrammesRoute
   '/projets': typeof ProjetsRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
+  '/actualites/$slug': typeof ActualitesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/actualites': typeof ActualitesRoute
+  '/actualites': typeof ActualitesRouteWithChildren
+  '/bilan': typeof BilanRoute
   '/contact': typeof ContactRoute
   '/decouvrir': typeof DecouvrirRoute
+  '/expertises': typeof ExpertisesRoute
+  '/programmes': typeof ProgrammesRoute
   '/projets': typeof ProjetsRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
+  '/actualites/$slug': typeof ActualitesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/actualites': typeof ActualitesRoute
+  '/actualites': typeof ActualitesRouteWithChildren
+  '/bilan': typeof BilanRoute
   '/contact': typeof ContactRoute
   '/decouvrir': typeof DecouvrirRoute
+  '/expertises': typeof ExpertisesRoute
+  '/programmes': typeof ProgrammesRoute
   '/projets': typeof ProjetsRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
+  '/actualites/$slug': typeof ActualitesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/actualites'
+    | '/bilan'
     | '/contact'
     | '/decouvrir'
+    | '/expertises'
+    | '/programmes'
     | '/projets'
     | '/qui-sommes-nous'
+    | '/actualites/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/actualites'
+    | '/bilan'
     | '/contact'
     | '/decouvrir'
+    | '/expertises'
+    | '/programmes'
     | '/projets'
     | '/qui-sommes-nous'
+    | '/actualites/$slug'
   id:
     | '__root__'
     | '/'
     | '/actualites'
+    | '/bilan'
     | '/contact'
     | '/decouvrir'
+    | '/expertises'
+    | '/programmes'
     | '/projets'
     | '/qui-sommes-nous'
+    | '/actualites/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  ActualitesRoute: typeof ActualitesRoute
+  ActualitesRoute: typeof ActualitesRouteWithChildren
+  BilanRoute: typeof BilanRoute
   ContactRoute: typeof ContactRoute
   DecouvrirRoute: typeof DecouvrirRoute
+  ExpertisesRoute: typeof ExpertisesRoute
+  ProgrammesRoute: typeof ProgrammesRoute
   ProjetsRoute: typeof ProjetsRoute
   QuiSommesNousRoute: typeof QuiSommesNousRoute
 }
@@ -124,6 +175,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjetsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/programmes': {
+      id: '/programmes'
+      path: '/programmes'
+      fullPath: '/programmes'
+      preLoaderRoute: typeof ProgrammesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/expertises': {
+      id: '/expertises'
+      path: '/expertises'
+      fullPath: '/expertises'
+      preLoaderRoute: typeof ExpertisesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/decouvrir': {
       id: '/decouvrir'
       path: '/decouvrir'
@@ -136,6 +201,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bilan': {
+      id: '/bilan'
+      path: '/bilan'
+      fullPath: '/bilan'
+      preLoaderRoute: typeof BilanRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/actualites': {
@@ -152,14 +224,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/actualites/$slug': {
+      id: '/actualites/$slug'
+      path: '/$slug'
+      fullPath: '/actualites/$slug'
+      preLoaderRoute: typeof ActualitesSlugRouteImport
+      parentRoute: typeof ActualitesRoute
+    }
   }
 }
 
+interface ActualitesRouteChildren {
+  ActualitesSlugRoute: typeof ActualitesSlugRoute
+}
+
+const ActualitesRouteChildren: ActualitesRouteChildren = {
+  ActualitesSlugRoute: ActualitesSlugRoute,
+}
+
+const ActualitesRouteWithChildren = ActualitesRoute._addFileChildren(
+  ActualitesRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  ActualitesRoute: ActualitesRoute,
+  ActualitesRoute: ActualitesRouteWithChildren,
+  BilanRoute: BilanRoute,
   ContactRoute: ContactRoute,
   DecouvrirRoute: DecouvrirRoute,
+  ExpertisesRoute: ExpertisesRoute,
+  ProgrammesRoute: ProgrammesRoute,
   ProjetsRoute: ProjetsRoute,
   QuiSommesNousRoute: QuiSommesNousRoute,
 }

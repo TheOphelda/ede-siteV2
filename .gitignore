@@ -20,6 +20,9 @@ dist-ssr
 .wrangler/
 .dev.vars
 
+# Lovable (outil de génération initial — ne pas versionner)
+.lovable/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

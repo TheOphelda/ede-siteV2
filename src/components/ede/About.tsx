@@ -1,16 +1,6 @@
 import { motion } from "framer-motion";
 import { StatCard } from "./Counter";
-
-const stats = [
-  { label: "Année de création", value: 2001 },
-  { label: "Projets réalisés", value: 300, prefix: "+" },
-  { label: "Collaborateurs", value: 50 },
-  { label: "Pays d'intervention", value: 25 },
-  { label: "Prestataires", value: 80, prefix: "+" },
-  { label: "Partenaires", value: 150, prefix: "+" },
-  { label: "Clients", value: 130 },
-  { label: "Certifications ISO", value: 2 },
-];
+import { aboutBody, stats } from "@/lib/content";
 
 export function About() {
   return (
@@ -21,20 +11,13 @@ export function About() {
             <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-forest font-semibold mb-4">
               <span className="w-8 h-px bg-forest" /> EDE en bref
             </div>
-            <h2 className="text-4xl md:text-5xl font-black tracking-tighter text-navy mb-6 leading-[1.05]">
-              Un cabinet d'ingénierie panafricain au service du développement durable.
-            </h2>
+            <h2 className="text-4xl md:text-5xl font-black tracking-tighter text-navy mb-6 leading-[1.05]">EDE en bref</h2>
             <div className="space-y-4 text-foreground/75 leading-relaxed">
-              <p>
-                Fondé en 2001 à Dakar, le Cabinet EDE International accompagne depuis plus de deux décennies les États, bailleurs de fonds et opérateurs privés dans la conception et la mise en œuvre de projets structurants en Afrique subsaharienne.
-              </p>
-              <p>
-                Spécialisés dans l'eau, l'assainissement, l'environnement et la socio-économie, nos équipes pluridisciplinaires interviennent sur l'ensemble de la chaîne de valeur — des études de faisabilité au contrôle de travaux, en passant par l'accompagnement institutionnel.
-              </p>
-              <p>
-                Doublement certifiés ISO 9001 et ISO 14001, nous mobilisons une expertise reconnue dans plus de 25 pays, avec une exigence constante : livrer des solutions durables, mesurables et profondément ancrées dans les réalités locales.
-              </p>
+              {aboutBody.map((p) => (
+                <p key={p.slice(0, 24)}>{p}</p>
+              ))}
             </div>
+            <p className="mt-4 text-sm text-muted-foreground">Filiales · Burkina Faso · Niger · Côte d'Ivoire</p>
 
             <div className="mt-10 flex flex-wrap gap-3">
               <a href="#projects" className="px-6 py-3 rounded-md bg-navy text-white font-semibold hover:bg-navy-light transition">Nos projets phares</a>
